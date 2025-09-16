@@ -1,0 +1,27 @@
+openapi: 3.0.1
+info:
+  title: Sample Secure API
+  description: API protected by WSO2 API Manager with OAuth2
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+paths:
+  /health:
+    get:
+      summary: Health Check
+      responses:
+        '200':
+          description: OK
+security:
+  - OAuth2Security:
+      - read
+components:
+  securitySchemes:
+    OAuth2Security:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: https://localhost:9446/oauth2/authorize
+          tokenUrl: https://localhost:9446/oauth2/token
+          scopes:
+            read: Read access to protected APIs

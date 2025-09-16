@@ -1,0 +1,32 @@
+version: '3.8'
+services:
+  identity-server:
+    image: wso2/wso2is:6.1.0
+    container_name: wso2-identity-server
+    ports:
+      - 9443:9443
+    volumes:
+      - ./identity-server/deployment.toml:/home/wso2carbon/wso2is-6.1.0/repository/conf/deployment.toml
+    environment:
+      - TZ=Asia/Kolkata
+    networks:
+      - wso2-network
+
+  api-manager:
+    image: wso2/wso2am:4.1.0
+    container_name: wso2-api-manager
+    depends_on:
+      - identity-server
+    ports:
+      - 9444:9444
+      - 9763:9763
+    volumes:
+      - ./api-manager/deployment.toml:/home/wso2carbon/wso2am-4.1.0/repository/conf/deployment.toml
+    environment:
+      - TZ=Asia/Kolkata
+    networks:
+      - wso2-network
+
+networks:
+  wso2-network:
+    driver: bridge

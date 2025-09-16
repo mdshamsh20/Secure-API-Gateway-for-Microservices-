@@ -1,0 +1,24 @@
+version: '3.8'
+services:
+  identity-server:
+    build: ../identity-server
+    ports:
+      - 9443:9443
+    environment:
+      - TZ=Asia/Kolkata
+    networks:
+      - wso2-network
+
+  api-manager:
+    build: .
+    depends_on:
+      - identity-server
+    ports:
+      - 9444:9444
+      - 9763:9763
+    networks:
+      - wso2-network
+
+networks:
+  wso2-network:
+    driver: bridge
